@@ -1,0 +1,99 @@
+/* CSS for ServiciosBaasicos component */
+:global(body) {
+    background-color: #f5f7fb;
+}
+
+.tarjeta-pagina {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+}
+
+.cabecera-pagina {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 40px;
+}
+
+.banda-categoria {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.icono-cabecera {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
+.grid-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(3, 240px);
+    justify-content: center;
+    gap: 30px 40px;
+    width: 100%;
+}
+
+.tarjeta-menu {
+    width: 240px;
+    height: 240px;
+    background: #fffaf5;
+    border: 2px solid #d6b59c;
+    border-radius: 24px;
+    box-shadow: 0 6px 16px rgba(121, 85, 72, 0.15);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    transition: all 0.25s ease;
+}
+
+    .tarjeta-menu:hover {
+        transform: translateY(-4px);
+        border-color: #7ba8ff;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.12);
+    }
+
+    .tarjeta-menu img {
+        width: 120px;
+        height: 120px;
+        object-fit: contain;
+        margin-bottom: 15px;
+    }
+
+    .tarjeta-menu h3 {
+        margin: 0;
+        text-align: center;
+        font-size: 1.4rem;
+        font-weight: 600;
+        color: #1f2937;
+    }
+
+/* Tablet */
+
+@media (max-width: 900px) {
+    .grid-tarjetas {
+        grid-template-columns: repeat(2, 240px);
+    }
+}
+
+/* Móvil */
+
+@media (max-width: 600px) {
+    .grid-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-menu {
+        width: 280px;
+        margin: 0 auto;
+    }
+
+    .icono-cabecera {
+        width: 140px;
+    }
+}

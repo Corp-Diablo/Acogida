@@ -1,0 +1,74 @@
+﻿@page "/inicio"
+@inherits PaginaTraducible
+
+@inject NavigationManager Navigation
+
+<div class="tarjeta-pagina">
+
+    <div class="cabecera-pagina">
+
+        <div class="banda-categoria">
+
+            <img src="/icons/logos/logo.png"
+                 alt="Acogida"
+                 class="icono-cabecera" />
+
+        </div>
+
+    </div>
+
+    <div class="grid-tarjetas">
+
+        <div class="tarjeta-menu"
+             @onclick='() => Navigation.NavigateTo("/serviciosbasicos")'>
+
+            <img src="/icons/Principal/serviciosbasicos.png"
+                 alt="Servicios Básicos" />
+
+            <h3>@Traducciones.Texto("Inicio.ServiciosBasicos")</h3>
+
+        </div>
+
+        <div class="tarjeta-menu"
+             @onclick='() => Navigation.NavigateTo("/emergencias")'>
+
+            <img src="/icons/Principal/emergencias.png"
+                 alt="Emergencias" />
+
+            <h3>@Traducciones.Texto("Inicio.Emergencias")</h3>
+
+        </div>
+
+        <div class="tarjeta-menu"
+             @onclick='() => Navigation.NavigateTo("/integracion")'>
+
+            <img src="/icons/Principal/integracion.png"
+                 alt="Integración" />
+
+            <h3>@Traducciones.Texto("Inicio.Integracion")</h3>
+
+        </div>
+
+        <div class="tarjeta-menu"
+             @onclick='() => Navigation.NavigateTo("/legal")'>
+
+            <img src="/icons/Principal/legal.png"
+                 alt="Legal" />
+
+            <h3>@Traducciones.Texto("Inicio.Legal")</h3>
+
+        </div>
+
+        <div class="tarjeta-menu"
+             @onclick='() => Navigation.NavigateTo("/recursos")'>
+
+            <img src="/icons/Principal/recursos.png"
+                 alt="Recursos" />
+
+            <h3>@Traducciones.Texto("Inicio.Recursos")</h3>
+
+        </div>
+
+    </div>
+
+</div>

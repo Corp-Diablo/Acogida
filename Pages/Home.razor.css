@@ -1,0 +1,160 @@
+﻿.bienvenida-container {
+    display: flex;
+    justify-content: center;
+    padding: 30px 20px;
+}
+
+/* ==================================
+   TARJETA PRINCIPAL
+================================== */
+
+.tarjeta-bienvenida {
+    width: 100%;
+    max-width: 900px;
+    background: white;
+    padding: 40px;
+    border: 2px solid #2563eb;
+    border-radius: 24px;
+    text-align: center;
+    box-shadow: var(--shadow-medium);
+}
+
+.logo {
+    width: 120px;
+    margin-bottom: 20px;
+}
+
+.tarjeta-bienvenida h1 {
+    color: #2563eb;
+    font-size: 3rem;
+    margin-bottom: 30px;
+}
+
+.tarjeta-bienvenida p {
+    color: #555;
+    font-size: 1.1rem;
+    margin-bottom: 25px;
+}
+
+.btn-comenzar {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 14px 30px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+    .btn-comenzar:hover {
+        background: #1d4ed8;
+        transform: translateY(-2px);
+    }
+
+    .btn-comenzar:disabled {
+        background: #94a3b8;
+        cursor: not-allowed;
+        transform: none;
+    }
+
+/* PRIVACIDAD */
+
+.privacidad-container {
+    margin: 25px 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+    color: #444;
+}
+
+    .privacidad-container input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+        cursor: pointer;
+    }
+
+    .privacidad-container label {
+        cursor: pointer;
+        font-size: 0.95rem;
+    }
+
+/* ENLACES LEGALES */
+
+.enlaces-legales {
+    margin-top: 20px;
+}
+
+    .enlaces-legales a {
+        color: #2563eb;
+        text-decoration: none;
+        font-size: 0.95rem;
+    }
+
+        .enlaces-legales a:hover {
+            text-decoration: underline;
+        }
+
+/* COPYRIGHT */
+
+.copyright {
+    margin-top: 20px;
+    padding-top: 15px;
+    border-top: 1px solid #e5e7eb;
+    font-size: 0.85rem;
+    color: #666;
+    line-height: 1.5;
+}
+
+@media (max-width: 768px) {
+
+    .bienvenida-container {
+        padding: 15px;
+    }
+
+    .tarjeta-bienvenida {
+        padding: 30px 20px;
+    }
+
+        .tarjeta-bienvenida h1 {
+            font-size: 2rem;
+        }
+
+    .privacidad-container {
+        flex-direction: column;
+        gap: 8px;
+    }
+
+    .copyright {
+        font-size: 0.8rem;
+    }
+}
+/* ==========================
+   Soporte RTL para árabe
+   ========================== */
+
+html[lang="ar"] .tarjeta-bienvenida {
+    direction: rtl;
+}
+
+    html[lang="ar"] .tarjeta-bienvenida h1 {
+        direction: rtl;
+        text-align: center;
+    }
+
+html[lang="ar"] .privacidad-container {
+    direction: rtl;
+}
+
+html[lang="ar"] .enlaces-legales {
+    direction: rtl;
+    text-align: center;
+}
+
+html[lang="ar"] .copyright {
+    direction: rtl;
+    text-align: center;
+}

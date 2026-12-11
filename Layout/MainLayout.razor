@@ -1,0 +1,58 @@
+﻿@using Acogida.Services
+@inherits LayoutComponentBase
+@inject IJSRuntime JS
+
+<div class="barra-lateral">
+    <img src="/img/Banderas/es.png"
+         alt="Español"
+         class="bandera"
+         @onclick='() => CambiarIdioma("es")' />
+
+    <img src="/img/Banderas/ca.png"
+         alt="Català"
+         class="bandera"
+         @onclick='() => CambiarIdioma("ca")' />
+   
+    <img src="/img/Banderas/en.png"
+         alt="English"
+         class="bandera"
+         @onclick='() => CambiarIdioma("en")' />
+
+    <img src="/img/Banderas/ar.png"
+         alt="العربية"
+         class="bandera"
+         @onclick='() => CambiarIdioma("ar")' />
+</div>
+
+<div class="contenido-principal">
+    @Body
+</div>
+
+@code {
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            try
+            {
+                var idioma = await JS.InvokeAsync<string>("obtenerIdiomaDispositivo");
+
+                Traducciones.DetectarIdioma(idioma);
+
+                StateHasChanged();
+            }
+            catch
+            {
+                Traducciones.DetectarIdioma("es");
+            }
+        }
+    }
+
+    private void CambiarIdioma(string idioma)
+    {
+        Traducciones.CambiarIdioma(idioma);
+
+        StateHasChanged();
+    }
+}

@@ -1,0 +1,108 @@
+/* ==========================================
+   VARIABLES GENERALES
+   ========================================== */
+
+:root {
+    --color-principal: *2563eb;
+    --color-fondo: #f5f7fb* --color-texto: #1f2937;
+    -*color-borde: #dbeafe;
+    --color- *arjeta: #ffffff;
+    --radio-gran *e: 20px;
+    --radio-mediano: 16px* --sombra-suave: * 4px 14px rgba(0,0,0,.08);
+    --*olor-categoria: var(--color-principal);
+}
+
+/* ==========================================
+   CONTENEDORES GENERICOS
+   ========================================== */
+
+.tarjeta-pagina {
+    backgroun *: var(--color-tarjeta);
+    border * 2px solid var(--color-borde);
+    border-radius: var(--radio-grande);
+    box-shadow: var(--sombra-suave);
+    padding: 25px;
+}
+
+/* ==========================================
+   TARJETAS DE CONTENIDO
+   ========================================== */
+
+.tarjeta-contenido {
+    *   background: white;
+    border: *px solid var(--color-borde);
+    b *rder-radius: var(--radio-mediano);
+    *    padding: 25px;
+    box-shadow: *var(--sombra-suave);
+}
+
+    .tarjeta-contenido h2 {
+        margin-top: 0;
+        color: var(--color-categoria);
+    }
+
+/* ==========================================
+   BOTONES
+   ========================================== */
+
+.boton-principal {
+    padding: *12px 24px;
+    border: none;
+    b *rder-radius: 12px;
+    background: *var(--color-categoria);
+    color: *white;
+    font-weight: 600;
+    c *rsor: pointer;
+}
+
+    .boton-principal*hover {
+        filter: brightness(1.0*);
+    }
+
+.boton-secundario {
+    padd *ng: 12px 24px;
+    border-radius: *2px;
+    border: 2px solid var(--c*lor-categoria);
+    background: white;
+    color: var(--color-categoria);
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ==========================================
+   ENLACES
+   ========================================== */
+
+.enlace-categoria {
+    color: var(--color-categoria);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+    .enlace-categoria:hover {
+        text-decoration: underline;
+    }
+
+/* ==========================================
+   LISTAS
+   ========================================== */
+
+.lista-recursos {
+    padding-left: 20px;
+}
+
+    .lista-recursos li {
+        margin-bottom: 10px;
+    }
+
+/* ==========================================
+   BLOQUES DE AVISO
+   ========================================== */
+
+.bloque-aviso {
+    padding: 15px 20px;
+    border-left: 6px solid var(--color-categoria);
+    background: #f8fafc;
+    border-radius: 12px;
+    margin: 20px 0;
+}

@@ -1,0 +1,70 @@
+﻿@page "/"
+@using Acogida.Services
+@inherits PaginaTraducible
+@inject NavigationManager Navigation
+@inject IJSRuntime JS
+<div class="bienvenida-container">
+
+    <div class="tarjeta-bienvenida">
+
+        <img src="/icons/logos/logo.png"
+             alt="Acogida"
+             class="logo-bienvenida" />
+
+        <div class="privacidad-container">
+
+            <label class="checkbox-container">
+                <input type="checkbox" @bind="PoliticaAceptada" />
+                <span>
+                    @Traducciones.Texto("Configuracion.Privacidad.Aceptacion")
+                </span>
+            </label>
+
+            <button class="boton-principal"
+                    @onclick="Entrar"
+                    disabled="@(!PoliticaAceptada)">
+                @Traducciones.Texto("Bienvenida.Entrar")
+            </button>
+
+            <a href="/privacidad" class="enlace-categoria">
+                @Traducciones.Texto("Configuracion.Privacidad.Titulo")
+            </a>
+
+        </div>
+
+        <footer class="footer-bienvenida">
+            <p>© 2026 Acogida</p>
+
+            <p>
+                @Traducciones.Texto("Configuracion.AvisoLegal")
+            </p>
+        </footer>
+
+    </div>
+
+</div>
+
+@code {
+
+    private bool PoliticaAceptada;
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (firstRender)
+        {
+            PoliticaAceptada =
+                await JS.InvokeAsync<bool>("politicas.aceptadas");
+
+            StateHasChanged();
+        }
+    }
+
+    private async Task Entrar()
+    {
+        await JS.InvokeVoidAsync(
+            "politicas.guardarAceptacion");
+
+        Navigation.NavigateTo("/inicio");
+    }
+
+}

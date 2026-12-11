@@ -1,0 +1,182 @@
+﻿@page "/alimentacion/frutas"
+@inherits PaginaTraducible
+
+@inject NavigationManager Navigation
+
+<div class="tarjeta-pagina">
+
+    <div class="cabecera-pagina">
+
+        <img src="/icons/Subcategorias/frutas.png"
+             alt="Frutas"
+             class="icono-cabecera" />
+
+        <h1>@Traducciones.Texto("Alimentacion.Frutas.Titulo")</h1>
+
+    </div>
+
+    <div class="acciones-pagina">
+
+        <button class="boton-volver"
+                @onclick='() => Navigation.NavigateTo("/alimentacion")'>
+            ← @Traducciones.Texto("General.Volver")
+        </button>
+
+    </div>
+
+    <div class="grid-tarjetas">
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Manzana",
+             "La manzana es una fruta dulce rica en fibra y vitaminas.",
+             "/img/Alimentos/Comida/manzana.png")'>
+
+<img src="/img/Alimentos/Comida/manzana.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Manzana")</h3>
+
+</div>
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Naranja",
+             "La naranja contiene vitamina C y ayuda al sistema inmunitario.",
+             "/img/Alimentos/Comida/naranja.png")'>
+
+<img src="/img/Alimentos/Comida/naranja.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Naranja")</h3>
+
+</div>
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Plátanos",
+             "Los plátanos aportan energía y potasio.",
+             "/img/Alimentos/Comida/platanos.png")'>
+
+<img src="/img/Alimentos/Comida/platanos.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Platanos")</h3>
+
+</div>
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Kiwi",
+             "El kiwi es rico en vitamina C y fibra.",
+             "/img/Alimentos/Comida/kiwi.png")'>
+
+<img src="/img/Alimentos/Comida/kiwi.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Kiwi")</h3>
+
+</div>
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Fresa",
+             "Las fresas contienen antioxidantes y vitamina C.",
+             "/img/Alimentos/Comida/fresa.png")'>
+
+<img src="/img/Alimentos/Comida/fresa.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Fresa")</h3>
+
+</div>
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Uvas",
+             "Las uvas aportan vitaminas y antioxidantes.",
+             "/img/Alimentos/Comida/uvas.png")'>
+
+<img src="/img/Alimentos/Comida/uvas.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Uvas")</h3>
+
+</div>
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Melocotón",
+             "El melocotón es una fruta jugosa y refrescante.",
+             "/img/Alimentos/Comida/melocoton.png")'>
+
+<img src="/img/Alimentos/Comida/melocoton.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Melocoton")</h3>
+
+</div>
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Albaricoque",
+             "El albaricoque es rico en vitamina A.",
+             "/img/Alimentos/Comida/albaricoque.png")'>
+
+<img src="/img/Alimentos/Comida/albaricoque.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Albaricoque")</h3>
+
+</div>
+        <div class="tarjeta-menu"
+             @onclick='() => MostrarFicha(
+             "Piña",
+             "La piña favorece la digestión y es muy refrescante.",
+             "/img/Alimentos/Comida/pina.png")'>
+
+<img src="/img/Alimentos/Comida/pina.png"
+     class="icono-tarjeta" />
+
+            <h3>@Traducciones.Texto("Alimentacion.Frutas.Pina")</h3>
+
+</div>
+    </div>
+</div>
+
+@if (mostrarFicha)
+{
+    <div class="popup-overlay" @onclick="CerrarFicha">
+
+        <div class="popup" @onclick:stopPropagation>
+
+            <img src="@imagenFicha"
+                 class="popup-imagen" />
+
+            <h2>@tituloFicha</h2>
+
+            <p>@descripcionFicha</p>
+
+            <button class="boton-cerrar"
+                    @onclick="CerrarFicha">
+                Cerrar
+            </button>
+
+        </div>
+
+    </div>
+}
+@code {
+
+    private bool mostrarFicha;
+
+    private string tituloFicha = "";
+    private string descripcionFicha = "";
+    private string imagenFicha = "";
+
+    private void MostrarFicha(string titulo, string descripcion, string imagen)
+    {
+        tituloFicha = titulo;
+        descripcionFicha = descripcion;
+        imagenFicha = imagen;
+        mostrarFicha = true;
+    }
+
+    private void CerrarFicha()
+    {
+        mostrarFicha = false;
+    }
+
+}

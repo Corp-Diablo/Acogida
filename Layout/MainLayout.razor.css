@@ -1,0 +1,89 @@
+#blazor-error-ui {
+    color-scheme: light only;
+    background: lightyellow;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0.6rem 1.25rem;
+    position: fixed;
+    box-shadow: 0 -1px 2px rgba(0,0,0,.2);
+    display: none;
+    z-index: 1000;
+}
+
+    #blazor-error-ui .dismiss {
+        cursor: pointer;
+        position: absolute;
+        right: 0.75rem;
+        top: 0.5rem;
+    }
+
+/* ==========================
+   BARRA DE IDIOMAS
+========================== */
+
+.barra-lateral {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    width: 100px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    z-index: 1000;
+}
+
+.bandera {
+    width: 90px;
+    height: 90px;
+    object-fit: cover;
+    border-radius: 50%;
+    background: white;
+    padding: 5px;
+    border: 3px solid #dbeafe;
+    box-shadow: 0 4px 12px rgba(0,0,0,.15);
+    cursor: pointer;
+    transition: .3s ease;
+}
+
+    .bandera:hover {
+        transform: scale(1.05);
+        border-color: var(--primary);
+    }
+
+/* ==========================
+   CONTENIDO
+========================== */
+
+.contenido-principal {
+    margin-left: 140px;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+/* ==========================
+   MÓVIL
+========================== */
+
+@media (max-width: 768px) {
+
+    .barra-lateral {
+        position: relative;
+        top: 0;
+        left: 0;
+        width: auto;
+        flex-direction: row;
+        justify-content: center;
+        margin-bottom: 20px;
+    }
+
+    .contenido-principal {
+        margin-left: 0;
+        padding: 15px;
+    }
+
+    .bandera {
+        width: 70px;
+        height: 70px;
+    }
+}
