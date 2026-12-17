@@ -36,7 +36,7 @@
     margin-bottom: 25px;
 }
 
-.btn-comenzar {
+..boton-principal {
     background: #2563eb;
     color: white;
     border: none;
@@ -48,12 +48,12 @@
     transition: 0.3s;
 }
 
-    .btn-comenzar:hover {
+    .boton-principal:hover {
         background: #1d4ed8;
         transform: translateY(-2px);
     }
 
-    .btn-comenzar:disabled {
+    .boton-principal:disabled {
         background: #94a3b8;
         cursor: not-allowed;
         transform: none;
