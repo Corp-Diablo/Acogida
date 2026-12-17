@@ -28,6 +28,12 @@ jobs:
       - name: Publish
         run: dotnet publish Acogida.csproj -c Release -o publish
 
+      - name: Fix GitHub Pages paths and Jekyll
+        run: |
+          sed -i 's/<base href="\/" \/>/<base href="\/Acogida\/" \/>/g' publish/wwwroot/index.html
+          cp publish/wwwroot/index.html publish/wwwroot/404.html
+          touch publish/wwwroot/.nojekyll
+
       - uses: actions/configure-pages@v5
 
       - uses: actions/upload-pages-artifact@v3
@@ -41,6 +47,8 @@ jobs:
 
     environment:
       name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
 
     steps:
-      - uses: actions/deploy-pages@v4
+      - id: deployment
+        uses: actions/deploy-pages@v4
