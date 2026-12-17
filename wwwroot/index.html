@@ -9,6 +9,9 @@
     <link href="index.css" rel="stylesheet" />
     <link href="Acogida.styles.css" rel="stylesheet" />
     <link rel="icon" type="image/png" href="favicon.png" />
+    <link href="manifest.webmanifest" rel="manifest" />
+    <link rel="apple-touch-icon" sizes="512x512" href="icons/Logos/logo.png" />
+    <script type="importmap"></script>
 </head>
 
 <body>
@@ -41,6 +44,7 @@
     </div>
     <script src="js/politicas.js"></script>
     <script src="_framework/blazor.webassembly#[.{fingerprint}].js"></script>
+    <script>navigator.serviceWorker.register('service-worker.js', { updateViaCache: 'none' });</script>
 </body>
 
 </html>
