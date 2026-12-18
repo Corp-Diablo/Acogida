@@ -3,6 +3,7 @@
 @inject IJSRuntime JS
 
 <div class="barra-lateral">
+
     <img src="img/Banderas/es.png"
          alt="Español"
          class="bandera"
@@ -12,7 +13,7 @@
          alt="Català"
          class="bandera"
          @onclick='() => CambiarIdioma("ca")' />
-   
+
     <img src="img/Banderas/en.png"
          alt="English"
          class="bandera"
@@ -22,10 +23,56 @@
          alt="العربية"
          class="bandera"
          @onclick='() => CambiarIdioma("ar")' />
+
 </div>
 
 <div class="contenido-principal">
+
     @Body
+
+    <!-- AVISO EN CONSTRUCCIÓN -->
+
+    <section class="acogida-construccion">
+
+        <div class="construccion-informacion">
+
+            <h3>🚧 En construcción</h3>
+
+            <p>
+                Acogida es una aplicación informativa
+                en desarrollo. Sus contenidos y
+                funcionalidades se ampliarán
+                progresivamente.
+            </p>
+
+        </div>
+
+        <div class="construccion-ia"
+             aria-label="Inteligencia artificial">
+            IA
+        </div>
+
+    </section>
+
+    <!-- APARTADO DE SUGERENCIAS -->
+
+    <section class="acogida-sugerencias">
+
+        <div class="sugerencias-titulo">
+            💬 Sugerencias
+        </div>
+
+        <p>
+            ¿Tienes ideas, mejoras o quieres
+            proponer nuevos contenidos?
+        </p>
+
+        <span class="sugerencias-proximamente">
+            Próximamente podrás enviarnos tus sugerencias.
+        </span>
+
+    </section>
+
 </div>
 
 @code {
@@ -36,7 +83,8 @@
         {
             try
             {
-                var idioma = await JS.InvokeAsync<string>("obtenerIdiomaDispositivo");
+                var idioma = await JS.InvokeAsync<string>(
+                    "obtenerIdiomaDispositivo");
 
                 Traducciones.DetectarIdioma(idioma);
 
