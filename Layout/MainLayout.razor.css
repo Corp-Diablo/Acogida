@@ -1,3 +1,7 @@
+/* ==========================
+   BLazor ERROR
+========================== */
+
 #blazor-error-ui {
     color-scheme: light only;
     background: lightyellow;
@@ -48,21 +52,116 @@
 
     .bandera:hover {
         transform: scale(1.05);
-        border-color: var(--primary);
+        border-color: var(--primary, #2563eb);
     }
 
 /* ==========================
-   CONTENIDO
+   CONTENIDO PRINCIPAL
 ========================== */
 
 .contenido-principal {
     margin-left: 140px;
     padding: 20px;
     min-height: 100vh;
+    box-sizing: border-box;
 }
 
 /* ==========================
-   MÓVIL
+   EN CONSTRUCCIÓN
+========================== */
+
+.acogida-construccion {
+    width: 100%;
+    max-width: 1000px;
+    margin: 50px auto 25px;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    background: #fff8e6;
+    border: 2px solid #f4b942;
+    border-radius: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.08);
+    box-sizing: border-box;
+}
+
+.construccion-informacion {
+    flex: 1;
+    min-width: 0;
+}
+
+    .construccion-informacion h3 {
+        margin: 0 0 12px;
+        font-size: 24px;
+        color: #183153;
+    }
+
+    .construccion-informacion p {
+        margin: 0;
+        font-size: 16px;
+        line-height: 1.6;
+        color: #333;
+    }
+
+/* ==========================
+   DISTINTIVO DE IA
+========================== */
+
+.construccion-ia {
+    width: 85px;
+    height: 85px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff;
+    border: 3px solid #d6a94f;
+    border-radius: 20px;
+    color: #775420;
+    font-size: 30px;
+    font-weight: bold;
+    box-shadow: 0 3px 10px rgba(0,0,0,.10);
+}
+
+/* ==========================
+   SUGERENCIAS
+========================== */
+
+.acogida-sugerencias {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto 40px;
+    padding: 22px 30px;
+    background: #eff6ff;
+    border: 2px solid #93c5fd;
+    border-radius: 22px;
+    box-shadow: 0 4px 12px rgba(0,0,0,.06);
+    box-sizing: border-box;
+}
+
+.sugerencias-titulo {
+    font-size: 22px;
+    font-weight: bold;
+    color: #183153;
+    margin-bottom: 12px;
+}
+
+.acogida-sugerencias p {
+    margin: 0 0 12px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+}
+
+.sugerencias-proximamente {
+    font-size: 15px;
+    font-style: italic;
+    color: #2563eb;
+}
+
+/* ==========================
+   TABLET Y MÓVIL
 ========================== */
 
 @media (max-width: 768px) {
@@ -74,6 +173,7 @@
         width: auto;
         flex-direction: row;
         justify-content: center;
+        flex-wrap: wrap;
         margin-bottom: 20px;
     }
 
@@ -85,5 +185,64 @@
     .bandera {
         width: 70px;
         height: 70px;
+        box-sizing: border-box;
+    }
+
+    .acogida-construccion {
+        margin-top: 30px;
+        padding: 20px;
+        gap: 15px;
+    }
+
+    .construccion-informacion h3 {
+        font-size: 20px;
+    }
+
+    .construccion-informacion p {
+        font-size: 14px;
+    }
+
+    .construccion-ia {
+        width: 60px;
+        height: 60px;
+        font-size: 22px;
+    }
+
+    .acogida-sugerencias {
+        padding: 20px;
+    }
+
+    .sugerencias-titulo {
+        font-size: 20px;
+    }
+}
+
+/* ==========================
+   MÓVILES PEQUEÑOS
+========================== */
+
+@media (max-width: 480px) {
+
+    .barra-lateral {
+        gap: 10px;
+    }
+
+    .bandera {
+        width: 60px;
+        height: 60px;
+    }
+
+    .acogida-construccion {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .construccion-ia {
+        width: 55px;
+        height: 55px;
+    }
+
+    .acogida-sugerencias {
+        text-align: center;
     }
 }
