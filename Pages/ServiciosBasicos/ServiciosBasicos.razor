@@ -1,4 +1,4 @@
-﻿@page "/serviciosbasicos"
+﻿@page "serviciosbasicos"
 @inherits PaginaTraducible
 
 @inject NavigationManager Navigation
@@ -20,7 +20,7 @@
     <div class="grid-tarjetas">
 
         <div class="tarjeta-menu"
-             @onclick='() => Navigation.NavigateTo("/alimentacion")'>
+             @onclick='() => Navigation.NavigateTo("alimentacion")'>
 
             <img src="icons/Principal/alimentacion.png"
                  alt="Alimentación" />
@@ -30,7 +30,7 @@
         </div>
 
         <div class="tarjeta-menu"
-             @onclick='() => Navigation.NavigateTo("/salud")'>
+             @onclick='() => Navigation.NavigateTo("salud")'>
 
             <img src="icons/Principal/salud.png"
                  alt="Salud" />
@@ -40,7 +40,7 @@
         </div>
 
         <div class="tarjeta-menu"
-             @onclick='() => Navigation.NavigateTo("/transporte")'>
+             @onclick='() => Navigation.NavigateTo("transporte")'>
 
             <img src="icons/Principal/transporte.png"
                  alt="Transporte" />
