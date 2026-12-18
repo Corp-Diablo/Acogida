@@ -1,4 +1,4 @@
-﻿@page "/alimentacion"
+﻿@page "alimentacion"
 @inherits PaginaTraducible
 
 @inject NavigationManager Navigation
@@ -15,7 +15,7 @@
 
     <div class="acciones-pagina">
         <button class="boton-volver"
-                @onclick='() => Navigation.NavigateTo("/serviciosbasicos")'>
+                @onclick='() => Navigation.NavigateTo("serviciosbasicos")'>
             ← @Traducciones.Texto("General.Volver")
         </button>
     </div>
