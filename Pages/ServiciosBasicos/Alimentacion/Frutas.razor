@@ -19,7 +19,9 @@
 
         <button class="boton-volver"
                 @onclick='() => Navigation.NavigateTo("/alimentacion")'>
+
             ← @Traducciones.Texto("General.Volver")
+
         </button>
 
     </div>
@@ -36,7 +38,9 @@
                      alt="@Traducciones.Texto(fruta.Clave)"
                      class="icono-tarjeta" />
 
-                <h3>@Traducciones.Texto(fruta.Clave)</h3>
+                <h3>
+                    @Traducciones.Texto(fruta.Clave)
+                </h3>
 
             </div>
         }
@@ -46,52 +50,84 @@
 </div>
 
 
-@* VENTANA EMERGENTE *@
+@* =========================================
+   VENTANA EMERGENTE DE INFORMACIÓN
+   ========================================= *@
 
 @if (frutaSeleccionada is not null)
 {
+    var clave = frutaSeleccionada.Clave;
+
     <div class="popup-overlay"
          @onclick="CerrarFicha">
 
         <div class="popup"
              role="dialog"
              aria-modal="true"
-             aria-label="@Traducciones.Texto(frutaSeleccionada.Clave)"
+             aria-label="@Traducciones.Texto(clave)"
              @onclick:stopPropagation>
 
             <img src="@frutaSeleccionada.Imagen"
-                 alt="@Traducciones.Texto(frutaSeleccionada.Clave)"
+                 alt="@Traducciones.Texto(clave)"
                  class="popup-imagen" />
 
             <h2>
-                @Traducciones.Texto(frutaSeleccionada.Clave)
+                @Traducciones.Texto(clave)
             </h2>
 
-            <p>@frutaSeleccionada.Descripcion</p>
+            @* DESCRIPCIÓN *@
 
             <p>
-                <strong>🌍 Origen:</strong>
-                @frutaSeleccionada.Origen
+                @Traducciones.Texto($"{clave}.Descripcion")
             </p>
 
-            <p>
-                <strong>📅 Temporada:</strong>
-                @frutaSeleccionada.Temporada
-            </p>
+            @* ORIGEN *@
 
             <p>
-                <strong>🍃 Propiedades:</strong>
-                @frutaSeleccionada.Propiedades
+                <strong>
+                    🌍 @Traducciones.Texto("Alimentacion.Frutas.Ficha.Etiqueta.Origen"):
+                </strong>
+
+                @Traducciones.Texto($"{clave}.Origen")
             </p>
 
+            @* TEMPORADA *@
+
             <p>
-                <strong>🧊 Conservación:</strong>
-                @frutaSeleccionada.Conservacion
+                <strong>
+                    📅 @Traducciones.Texto("Alimentacion.Frutas.Ficha.Etiqueta.Temporada"):
+                </strong>
+
+                @Traducciones.Texto($"{clave}.Temporada")
             </p>
+
+            @* PROPIEDADES *@
+
+            <p>
+                <strong>
+                    🍃 @Traducciones.Texto("Alimentacion.Frutas.Ficha.Etiqueta.Propiedades"):
+                </strong>
+
+                @Traducciones.Texto($"{clave}.Propiedades")
+            </p>
+
+            @* CONSERVACIÓN *@
+
+            <p>
+                <strong>
+                    🧊 @Traducciones.Texto("Alimentacion.Frutas.Ficha.Etiqueta.Conservacion"):
+                </strong>
+
+                @Traducciones.Texto($"{clave}.Conservacion")
+            </p>
+
+            @* CERRAR *@
 
             <button class="boton-cerrar"
                     @onclick="CerrarFicha">
-                Cerrar
+
+                @Traducciones.Texto("General.Cerrar")
+
             </button>
 
         </div>
@@ -102,115 +138,85 @@
 
 @code {
 
+    // =====================================
+    // MODELO INTERNO DE LA TARJETA
+    // =====================================
+
     private record Fruta(
         string Clave,
-        string Imagen,
-        string Descripcion,
-        string Origen,
-        string Temporada,
-        string Propiedades,
-        string Conservacion
+        string Imagen
     );
 
+    // =====================================
+    // FRUTA SELECCIONADA
+    // =====================================
+
     private Fruta? frutaSeleccionada;
+
+    // =====================================
+    // LISTADO DE FRUTAS
+    // =====================================
 
     private readonly List<Fruta> frutas = new()
     {
         new(
             "Alimentacion.Frutas.Manzana",
-            "img/Alimentos/Comida/manzana.png",
-            "Fruta de sabor dulce o ácido, según la variedad.",
-            "Asia central.",
-            "Principalmente finales de verano y otoño.",
-            "Aporta fibra, especialmente pectina, y pequeñas cantidades de vitamina C.",
-            "Guardar en la nevera para prolongar su frescura."
+            "img/Alimentos/Comida/manzana.png"
         ),
 
         new(
             "Alimentacion.Frutas.Naranja",
-            "img/Alimentos/Comida/naranja.png",
-            "Cítrico de sabor dulce y ligeramente ácido.",
-            "Asia.",
-            "Principalmente otoño, invierno y primavera.",
-            "Destaca por su contenido en vitamina C. También aporta fibra cuando se consume entera.",
-            "Guardar en un lugar fresco o en la nevera."
+            "img/Alimentos/Comida/naranja.png"
         ),
 
         new(
             "Alimentacion.Frutas.Platanos",
-            "img/Alimentos/Comida/platanos.png",
-            "Fruta dulce de pulpa blanda.",
-            "Sudeste asiático.",
-            "Disponible durante todo el año, especialmente el plátano de Canarias.",
-            "Aporta hidratos de carbono, potasio y vitamina B6.",
-            "Conservar a temperatura ambiente mientras madura."
+            "img/Alimentos/Comida/platanos.png"
         ),
 
         new(
             "Alimentacion.Frutas.Kiwi",
-            "img/Alimentos/Comida/kiwi.png",
-            "Fruta de pulpa verde o amarilla y sabor agridulce.",
-            "China.",
-            "Principalmente otoño e invierno.",
-            "Destaca por su contenido en vitamina C y fibra.",
-            "Dejar madurar a temperatura ambiente y refrigerar cuando esté maduro."
+            "img/Alimentos/Comida/kiwi.png"
         ),
 
         new(
             "Alimentacion.Frutas.Fresa",
-            "img/Alimentos/Comida/fresa.png",
-            "Fruta roja de sabor dulce y ligeramente ácido.",
-            "Las fresas cultivadas modernas proceden de cruces realizados en Europa.",
-            "Principalmente primavera.",
-            "Aporta vitamina C, fibra y compuestos antioxidantes.",
-            "Guardar en la nevera sin lavar hasta el momento de consumir."
+            "img/Alimentos/Comida/fresa.png"
         ),
 
         new(
             "Alimentacion.Frutas.Uvas",
-            "img/Alimentos/Comida/uvas.png",
-            "Fruta pequeña y jugosa que crece en racimos.",
-            "Región del Cáucaso y Asia occidental.",
-            "Principalmente finales de verano y otoño.",
-            "Aporta agua, hidratos de carbono y compuestos antioxidantes.",
-            "Conservar en la nevera y lavar antes de consumir."
+            "img/Alimentos/Comida/uvas.png"
         ),
 
         new(
             "Alimentacion.Frutas.Melocoton",
-            "img/Alimentos/Comida/melocoton.png",
-            "Fruta de pulpa jugosa y sabor dulce.",
-            "China.",
-            "Principalmente verano.",
-            "Aporta agua, fibra y carotenoides en cantidades variables.",
-            "Madurar a temperatura ambiente y refrigerar cuando esté maduro."
+            "img/Alimentos/Comida/melocoton.png"
         ),
 
         new(
             "Alimentacion.Frutas.Albaricoque",
-            "img/Alimentos/Comida/albaricoque.png",
-            "Fruta pequeña, dulce y de color anaranjado.",
-            "Asia central y oriental.",
-            "Principalmente finales de primavera y verano.",
-            "Destaca por sus carotenoides, precursores de la vitamina A.",
-            "Refrigerar cuando esté maduro."
+            "img/Alimentos/Comida/albaricoque.png"
         ),
 
         new(
             "Alimentacion.Frutas.Pina",
-            "img/Alimentos/Comida/pina.png",
-            "Fruta tropical de pulpa dulce y ligeramente ácida.",
-            "América del Sur.",
-            "De origen tropical, disponible mediante importación durante gran parte del año.",
-            "Aporta vitamina C, manganeso y bromelina.",
-            "Conservar fresca y refrigerar una vez cortada."
+            "img/Alimentos/Comida/pina.png"
         )
     };
+
+    // =====================================
+    // ABRIR FICHA
+    // =====================================
 
     private void MostrarFicha(Fruta fruta)
     {
         frutaSeleccionada = fruta;
     }
+
+    // =====================================
+    // CERRAR FICHA
+    // =====================================
 
     private void CerrarFicha()
     {

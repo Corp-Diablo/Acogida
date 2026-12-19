@@ -30,6 +30,12 @@ public static class Traducciones
 
     public static string Texto(string clave)
     {
+        var traduccionFruta =
+            TraduccionesFrutas.Buscar(clave, IdiomaActual);
+
+        if (traduccionFruta is not null)
+            return traduccionFruta;
+
         return IdiomaActual switch
         {
             // =====================================================
@@ -37,8 +43,7 @@ public static class Traducciones
             // =====================================================
 
             "ca" => clave switch
-            {
-                // BIENVENIDA
+            {             // BIENVENIDA
 
                 "Bienvenida.Titulo" => "Benvingut a Acollida",
                 "Bienvenida.Subtitulo" => "La teva guia d'orientació",
