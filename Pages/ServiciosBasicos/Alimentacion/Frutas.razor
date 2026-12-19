@@ -25,129 +25,69 @@
     </div>
 
     <div class="grid-tarjetas">
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Manzana",
-             "La manzana es una fruta dulce rica en fibra y vitaminas.",
-             "img/Alimentos/Comida/manzana.png")'>
 
-<img src="img/Alimentos/Comida/manzana.png"
-     class="icono-tarjeta" />
+        @foreach (var fruta in frutas)
+        {
+            <div class="tarjeta-menu"
+                 @key="fruta.Clave"
+                 @onclick="() => MostrarFicha(fruta)">
 
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Manzana")</h3>
+                <img src="@fruta.Imagen"
+                     alt="@Traducciones.Texto(fruta.Clave)"
+                     class="icono-tarjeta" />
 
-</div>
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Naranja",
-             "La naranja contiene vitamina C y ayuda al sistema inmunitario.",
-             "img/Alimentos/Comida/naranja.png")'>
+                <h3>@Traducciones.Texto(fruta.Clave)</h3>
 
-<img src="img/Alimentos/Comida/naranja.png"
-     class="icono-tarjeta" />
+            </div>
+        }
 
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Naranja")</h3>
-
-</div>
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Plátanos",
-             "Los plátanos aportan energía y potasio.",
-             "img/Alimentos/Comida/platanos.png")'>
-
-<img src="img/Alimentos/Comida/platanos.png"
-     class="icono-tarjeta" />
-
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Platanos")</h3>
-
-</div>
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Kiwi",
-             "El kiwi es rico en vitamina C y fibra.",
-             "img/Alimentos/Comida/kiwi.png")'>
-
-<img src="img/Alimentos/Comida/kiwi.png"
-     class="icono-tarjeta" />
-
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Kiwi")</h3>
-
-</div>
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Fresa",
-             "Las fresas contienen antioxidantes y vitamina C.",
-             "img/Alimentos/Comida/fresa.png")'>
-
-<img src="img/Alimentos/Comida/fresa.png"
-     class="icono-tarjeta" />
-
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Fresa")</h3>
-
-</div>
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Uvas",
-             "Las uvas aportan vitaminas y antioxidantes.",
-             "img/Alimentos/Comida/uvas.png")'>
-
-<img src="img/Alimentos/Comida/uvas.png"
-     class="icono-tarjeta" />
-
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Uvas")</h3>
-
-</div>
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Melocotón",
-             "El melocotón es una fruta jugosa y refrescante.",
-             "img/Alimentos/Comida/melocoton.png")'>
-
-<img src="img/Alimentos/Comida/melocoton.png"
-     class="icono-tarjeta" />
-
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Melocoton")</h3>
-
-</div>
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Albaricoque",
-             "El albaricoque es rico en vitamina A.",
-             "img/Alimentos/Comida/albaricoque.png")'>
-
-<img src="img/Alimentos/Comida/albaricoque.png"
-     class="icono-tarjeta" />
-
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Albaricoque")</h3>
-
-</div>
-        <div class="tarjeta-menu"
-             @onclick='() => MostrarFicha(
-             "Piña",
-             "La piña favorece la digestión y es muy refrescante.",
-             "img/Alimentos/Comida/pina.png")'>
-
-<img src="img/Alimentos/Comida/pina.png"
-     class="icono-tarjeta" />
-
-            <h3>@Traducciones.Texto("Alimentacion.Frutas.Pina")</h3>
-
-</div>
     </div>
+
 </div>
 
-@if (mostrarFicha)
+
+@* VENTANA EMERGENTE *@
+
+@if (frutaSeleccionada is not null)
 {
-    <div class="popup-overlay" @onclick="CerrarFicha">
+    <div class="popup-overlay"
+         @onclick="CerrarFicha">
 
-        <div class="popup" @onclick:stopPropagation>
+        <div class="popup"
+             role="dialog"
+             aria-modal="true"
+             aria-label="@Traducciones.Texto(frutaSeleccionada.Clave)"
+             @onclick:stopPropagation>
 
-            <img src="@imagenFicha"
+            <img src="@frutaSeleccionada.Imagen"
+                 alt="@Traducciones.Texto(frutaSeleccionada.Clave)"
                  class="popup-imagen" />
 
-            <h2>@tituloFicha</h2>
+            <h2>
+                @Traducciones.Texto(frutaSeleccionada.Clave)
+            </h2>
 
-            <p>@descripcionFicha</p>
+            <p>@frutaSeleccionada.Descripcion</p>
+
+            <p>
+                <strong>🌍 Origen:</strong>
+                @frutaSeleccionada.Origen
+            </p>
+
+            <p>
+                <strong>📅 Temporada:</strong>
+                @frutaSeleccionada.Temporada
+            </p>
+
+            <p>
+                <strong>🍃 Propiedades:</strong>
+                @frutaSeleccionada.Propiedades
+            </p>
+
+            <p>
+                <strong>🧊 Conservación:</strong>
+                @frutaSeleccionada.Conservacion
+            </p>
 
             <button class="boton-cerrar"
                     @onclick="CerrarFicha">
@@ -158,25 +98,123 @@
 
     </div>
 }
+
+
 @code {
 
-    private bool mostrarFicha;
+    private record Fruta(
+        string Clave,
+        string Imagen,
+        string Descripcion,
+        string Origen,
+        string Temporada,
+        string Propiedades,
+        string Conservacion
+    );
 
-    private string tituloFicha = "";
-    private string descripcionFicha = "";
-    private string imagenFicha = "";
+    private Fruta? frutaSeleccionada;
 
-    private void MostrarFicha(string titulo, string descripcion, string imagen)
+    private readonly List<Fruta> frutas = new()
     {
-        tituloFicha = titulo;
-        descripcionFicha = descripcion;
-        imagenFicha = imagen;
-        mostrarFicha = true;
+        new(
+            "Alimentacion.Frutas.Manzana",
+            "img/Alimentos/Comida/manzana.png",
+            "Fruta de sabor dulce o ácido, según la variedad.",
+            "Asia central.",
+            "Principalmente finales de verano y otoño.",
+            "Aporta fibra, especialmente pectina, y pequeñas cantidades de vitamina C.",
+            "Guardar en la nevera para prolongar su frescura."
+        ),
+
+        new(
+            "Alimentacion.Frutas.Naranja",
+            "img/Alimentos/Comida/naranja.png",
+            "Cítrico de sabor dulce y ligeramente ácido.",
+            "Asia.",
+            "Principalmente otoño, invierno y primavera.",
+            "Destaca por su contenido en vitamina C. También aporta fibra cuando se consume entera.",
+            "Guardar en un lugar fresco o en la nevera."
+        ),
+
+        new(
+            "Alimentacion.Frutas.Platanos",
+            "img/Alimentos/Comida/platanos.png",
+            "Fruta dulce de pulpa blanda.",
+            "Sudeste asiático.",
+            "Disponible durante todo el año, especialmente el plátano de Canarias.",
+            "Aporta hidratos de carbono, potasio y vitamina B6.",
+            "Conservar a temperatura ambiente mientras madura."
+        ),
+
+        new(
+            "Alimentacion.Frutas.Kiwi",
+            "img/Alimentos/Comida/kiwi.png",
+            "Fruta de pulpa verde o amarilla y sabor agridulce.",
+            "China.",
+            "Principalmente otoño e invierno.",
+            "Destaca por su contenido en vitamina C y fibra.",
+            "Dejar madurar a temperatura ambiente y refrigerar cuando esté maduro."
+        ),
+
+        new(
+            "Alimentacion.Frutas.Fresa",
+            "img/Alimentos/Comida/fresa.png",
+            "Fruta roja de sabor dulce y ligeramente ácido.",
+            "Las fresas cultivadas modernas proceden de cruces realizados en Europa.",
+            "Principalmente primavera.",
+            "Aporta vitamina C, fibra y compuestos antioxidantes.",
+            "Guardar en la nevera sin lavar hasta el momento de consumir."
+        ),
+
+        new(
+            "Alimentacion.Frutas.Uvas",
+            "img/Alimentos/Comida/uvas.png",
+            "Fruta pequeña y jugosa que crece en racimos.",
+            "Región del Cáucaso y Asia occidental.",
+            "Principalmente finales de verano y otoño.",
+            "Aporta agua, hidratos de carbono y compuestos antioxidantes.",
+            "Conservar en la nevera y lavar antes de consumir."
+        ),
+
+        new(
+            "Alimentacion.Frutas.Melocoton",
+            "img/Alimentos/Comida/melocoton.png",
+            "Fruta de pulpa jugosa y sabor dulce.",
+            "China.",
+            "Principalmente verano.",
+            "Aporta agua, fibra y carotenoides en cantidades variables.",
+            "Madurar a temperatura ambiente y refrigerar cuando esté maduro."
+        ),
+
+        new(
+            "Alimentacion.Frutas.Albaricoque",
+            "img/Alimentos/Comida/albaricoque.png",
+            "Fruta pequeña, dulce y de color anaranjado.",
+            "Asia central y oriental.",
+            "Principalmente finales de primavera y verano.",
+            "Destaca por sus carotenoides, precursores de la vitamina A.",
+            "Refrigerar cuando esté maduro."
+        ),
+
+        new(
+            "Alimentacion.Frutas.Pina",
+            "img/Alimentos/Comida/pina.png",
+            "Fruta tropical de pulpa dulce y ligeramente ácida.",
+            "América del Sur.",
+            "De origen tropical, disponible mediante importación durante gran parte del año.",
+            "Aporta vitamina C, manganeso y bromelina.",
+            "Conservar fresca y refrigerar una vez cortada."
+        )
+    };
+
+    private void MostrarFicha(Fruta fruta)
+    {
+        frutaSeleccionada = fruta;
     }
 
     private void CerrarFicha()
     {
-        mostrarFicha = false;
+        frutaSeleccionada = null;
     }
 
 }
