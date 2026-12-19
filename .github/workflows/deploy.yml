@@ -19,30 +19,38 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-dotnet@v4
+      - name: Setup .NET 10
+        uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 10.0.x
 
+      # Preparar los archivos antes de publicar
+      - name: Prepare GitHub Pages
+        run: |
+          sed -i 's|<base href="/" />|<base href="/Acogida/" />|g' wwwroot/index.html
+          cp wwwroot/index.html wwwroot/404.html
+
+      # Publicar Blazor WebAssembly
       - name: Publish
         run: dotnet publish Acogida.csproj -c Release -o publish
 
-      - name: Fix GitHub Pages paths and Jekyll
-        run: |
-          sed -i 's/<base href="\/" \/>/<base href="\/Acogida\/" \/>/g' publish/wwwroot/index.html
-          cp publish/wwwroot/index.html publish/wwwroot/404.html
-          touch publish/wwwroot/.nojekyll
+      # Evitar que GitHub Pages procese archivos con Jekyll
+      - name: Disable Jekyll
+        run: touch publish/wwwroot/.nojekyll
 
+      # Configurar GitHub Pages
       - uses: actions/configure-pages@v5
 
+      # Subir archivos publicados
       - uses: actions/upload-pages-artifact@v3
         with:
           path: publish/wwwroot
 
   deploy:
     needs: build
-
     runs-on: ubuntu-latest
 
     environment:
